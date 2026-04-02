@@ -1,0 +1,17 @@
+name = "shallow-translator"
+compatibility_date = "2026-04-02"
+compatibility_flags = [ "nodejs_compat" ]
+main = "worker.ts"
+
+[build]
+command = "pnpm run build"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/*", "!/assets/*"]
+
+[[routes]]
+pattern = "translator.zice.top"
+custom_domain = true
