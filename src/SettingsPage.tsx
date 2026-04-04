@@ -6,7 +6,7 @@ interface SettingsPageProps {
 }
 
 const DEFAULT_SYSTEM_PROMPT =
-  "You are a professional translator. Translate the following text from {sourceLang} to {targetLang}. Output only the translated text, without any explanation or additional content.";
+  "You are a translation engine. Translate the user's text from {sourceLang} to {targetLang}. Return only the final translation and nothing else: no explanations, no notes, no quotes, no prefixes (such as 'Translation:'), and no markdown. Preserve the original meaning, tone, line breaks, and formatting. If the input is empty, return an empty string.";
 
 export function SettingsPage({ config, onChange }: SettingsPageProps) {
   function update(patch: Partial<TranslatorConfig>) {
